@@ -1,0 +1,407 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: Inter, sans-serif;
+  background: #f4f7fb;
+  color: #1f2937;
+}
+
+.app-container {
+  display: flex;
+  min-height: 100vh;
+}
+
+/* SIDEBAR */
+.sidebar {
+  width: 260px;
+  background: #ffffff;
+  border-right: 1px solid #e5e7eb;
+  padding: 30px 22px;
+  display: flex;
+  flex-direction: column;
+  box-shadow: 4px 0 20px rgba(0, 0, 0, 0.03);
+}
+
+.sidebar h2 {
+  font-size: 24px;
+  font-weight: 700;
+  margin-bottom: 40px;
+  color: #111827;
+}
+
+.sidebar nav {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.sidebar nav p {
+  padding: 14px 16px;
+  border-radius: 12px;
+  font-size: 15px;
+  color: #6b7280;
+  transition: 0.25s ease;
+  cursor: pointer;
+  font-weight: 500;
+}
+
+.sidebar nav p:hover {
+  background: #f3f4f6;
+  color: #111827;
+}
+
+.sidebar nav p.active {
+  background: #111827;
+  color: white;
+}
+
+/* MAIN */
+.main-content {
+  flex: 1;
+  padding: 40px;
+}
+
+/* HEADER */
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 30px;
+}
+
+.header h1 {
+  font-size: 30px;
+  font-weight: 700;
+}
+
+.header button {
+  background: #111827;
+  color: white;
+  border: none;
+  padding: 12px 20px;
+  border-radius: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: 0.2s ease;
+}
+
+.header button:hover {
+  transform: translateY(-2px);
+}
+
+/* BALANCE CARD */
+.balance-card {
+  background: linear-gradient(135deg, #111827, #1f2937);
+  color: white;
+  padding: 28px;
+  border-radius: 20px;
+  margin-bottom: 30px;
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.12);
+}
+
+.balance-card span {
+  font-size: 14px;
+  opacity: 0.8;
+}
+
+.balance-card h2 {
+  font-size: 34px;
+  margin-top: 10px;
+}
+
+/* CARDS */
+.cards {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 22px;
+  margin-bottom: 30px;
+}
+
+.card {
+  background: white;
+  padding: 24px;
+  border-radius: 18px;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.05);
+  transition: 0.25s ease;
+}
+
+.card:hover {
+  transform: translateY(-4px);
+}
+
+.card h3 {
+  font-size: 15px;
+  color: #6b7280;
+  margin-bottom: 12px;
+}
+
+.card p {
+  font-size: 26px;
+  font-weight: 700;
+}
+
+/* TRANSACTIONS */
+.transactions,
+.page-box,
+.page {
+  background: white;
+  padding: 28px;
+  border-radius: 20px;
+  box-shadow: 0 8px 26px rgba(0, 0, 0, 0.05);
+}
+
+.transactions h3,
+.page-box h1,
+.page h1 {
+  margin-bottom: 20px;
+}
+
+.transaction {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 18px 0;
+  border-bottom: 1px solid #f0f0f0;
+  gap: 20px;
+}
+
+.transaction:last-child {
+  border-bottom: none;
+}
+
+/* FORM */
+.transaction-form {
+  display: grid;
+  grid-template-columns: 2fr 1fr 1fr auto;
+  gap: 14px;
+  margin-bottom: 30px;
+}
+
+input,
+select {
+  padding: 14px;
+  border-radius: 12px;
+  border: 1px solid #d1d5db;
+  outline: none;
+  font-size: 14px;
+  transition: 0.2s ease;
+}
+
+input:focus,
+select:focus {
+  border-color: #111827;
+}
+
+button {
+  cursor: pointer;
+}
+
+.transaction-form button,
+.settings-btn,
+.reset-btn,
+.delete-btn {
+  background: #111827;
+  color: white;
+  border: none;
+  padding: 14px 18px;
+  border-radius: 12px;
+  font-weight: 600;
+  transition: 0.2s ease;
+}
+
+.transaction-form button:hover,
+.settings-btn:hover,
+.reset-btn:hover,
+.delete-btn:hover {
+  transform: translateY(-2px);
+  opacity: 0.95;
+}
+
+.delete-btn {
+  background: #ef4444;
+}
+
+/* COLORS */
+.green {
+  color: #16a34a;
+  font-weight: 700;
+}
+
+.red {
+  color: #dc2626;
+  font-weight: 700;
+}
+
+/* DARK MODE */
+body.dark {
+  background: #111827;
+  color: white;
+}
+
+body.dark .sidebar,
+body.dark .card,
+body.dark .transactions,
+body.dark .page-box,
+body.dark .page,
+body.dark .settings-card {
+  background: #1f2937;
+  color: white;
+}
+
+body.dark input,
+body.dark select {
+  background: #111827;
+  color: white;
+  border: 1px solid #374151;
+}
+
+body.dark .sidebar nav p {
+  color: #d1d5db;
+}
+
+body.dark .sidebar nav p:hover {
+  background: #374151;
+}
+
+body.dark .transaction {
+  border-bottom: 1px solid #374151;
+}
+
+/* RESPONSIVE */
+@media (max-width: 1000px) {
+  .cards {
+    grid-template-columns: 1fr;
+  }
+
+  .transaction-form {
+    grid-template-columns: 1fr;
+  }
+
+  .app-container {
+    flex-direction: column;
+  }
+
+  .sidebar {
+    width: 100%;
+  }
+}
+
+.transactions-page {
+  width: 100%;
+}
+
+.transaction-form {
+  display: flex;
+  gap: 14px;
+  align-items: center;
+  margin-bottom: 30px;
+  flex-wrap: wrap;
+}
+
+.transaction-form input,
+.transaction-form select {
+  padding: 16px 18px;
+  border: 1px solid #d1d5db;
+  border-radius: 14px;
+  font-size: 15px;
+  outline: none;
+  background: white;
+  min-width: 220px;
+  height: 56px;
+  transition: all 0.2s ease;
+}
+
+.transaction-form input:focus,
+.transaction-form select:focus {
+  border-color: #111827;
+  box-shadow: 0 0 0 4px rgba(17, 24, 39, 0.08);
+}
+
+.add-btn {
+  background: #111827;
+  color: white;
+  border: none;
+  padding: 14px 24px;
+  border-radius: 14px;
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.25s ease;
+  min-width: 140px;
+  height: 56px;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.12);
+}
+
+.add-btn:hover {
+  background: #1f2937;
+  transform: translateY(-2px);
+  box-shadow: 0 10px 22px rgba(0, 0, 0, 0.16);
+}
+
+.add-btn:active {
+  transform: scale(0.98);
+}
+
+.transactions-card {
+  background: white;
+  border-radius: 24px;
+  padding: 30px;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.05);
+}
+
+.transaction-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 24px 0;
+  border-bottom: 1px solid #e5e7eb;
+}
+
+.transaction-item:last-child {
+  border-bottom: none;
+}
+
+.transaction-item h3 {
+  font-size: 28px;
+  margin-bottom: 6px;
+  color: #111827;
+}
+
+.income {
+  color: #16a34a;
+  font-weight: 700;
+  font-size: 26px;
+}
+
+.expense {
+  color: #ef4444;
+  font-weight: 700;
+  font-size: 26px;
+}
+
+.delete-btn {
+  background: #ef4444;
+  color: white;
+  border: none;
+  width: 60px;
+  height: 60px;
+  border-radius: 16px;
+  font-size: 32px;
+  cursor: pointer;
+  transition: all 0.25s ease;
+}
+
+.delete-btn:hover {
+  background: #dc2626;
+  transform: scale(1.05);
+}
+
+.empty-text {
+  color: #6b7280;
+  margin-top: 20px;
+  font-size: 16px;
+}
